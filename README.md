@@ -1,112 +1,178 @@
-# High-performance AWS lambda with async Python 
+# Luxe Jewelry - Premium Fine Jewelry E-commerce Store
 
-_A template for building a Python function in AWS lambda using asyncio, aiohttp and aiobotocore. A good fit for a data processing pipeline._ 
+A modern, full-stack jewelry e-commerce application built with Next.js and Python serverless functions.
 
 ## Features
 
-- Asynchronous Python with fast and cheap execution time
-- Runs in AWS lambda serverless environment λ 
-- Integration tests with HTTP and AWS mocks
-- CloudFormation template for AWS infrastructure deployment 
-- Step-by-step guide to setup, install, test and deploy 
+- **Modern E-commerce Frontend**: Built with Next.js 14, React 18, and TypeScript
+- **Responsive Design**: Mobile-first design using Tailwind CSS
+- **Product Catalog**: Browse jewelry by categories (Rings, Necklaces, Earrings, Bracelets)
+- **Shopping Cart**: Add items to cart with real-time total calculation
+- **Python Backend API**: Serverless product API with AWS Lambda support
+- **Beautiful UI**: Elegant design with smooth transitions and hover effects
+- **Product Details**: Comprehensive product information including metal type, gemstones, and carat weight
 
-## Overview
+## Tech Stack
 
-This template demonstrates how to build and test a lambda function which runs HTTP requests and AWS actions concurrently to achieve fast and cheap execution. The [src/](./src) directory contains two example scripts which scrape bitcoin news from online sources and publish aggregated documents to S3. The output of the scripts is simple but they demonstrate a pattern for concurrent Python using [asyncio](https://docs.python.org/3/library/asyncio.html), [aiohttp](https://docs.aiohttp.org/en/stable/) and [aiobotocore](https://github.com/aio-libs/aiobotocore). You can see an example of the documents produced by this lambda in the test [fixtures](./tests/fixtures/documents).
+### Frontend
+- **Next.js 14** - React framework with App Router
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first CSS framework
+- **React Hooks** - Modern state management
 
-## Should I use this template?
+### Backend
+- **Python 3.8+** - Serverless functions
+- **AWS Lambda** - Scalable serverless compute
+- **RESTful API** - Product management endpoints
 
-This template is a good fit for a service that makes many HTTP requests or performs many AWS actions (e.g. S3, DynamoDB) such as a data scraping service or an aggregating service that needs to fetch or update many documents at a time. This template offers a quick-start with production ready and tested code. [Learn more](#qa).
-
-## Setup
-
-Clone this repository and install [Python 3.8+](https://www.python.org/downloads/). Then, create an isolated Python environment at the root of the project using virtualenv:
-
-```
-python3 -m venv venv
-```
-
-Activate the virtual environment:
-
-```
-source venv/bin/activate
-```
-
-You'll also need to configure your IDE to use the virtual environment (this should be auto configured in VS Code by the [.vscode/settings.json](.vscode/settings.json) file).
-
-## Install
-
-Install the Python modules required for development:
+## Project Structure
 
 ```
-pip -r install requirements-dev.txt
-pip -r install requirements-prod.txt
+/vercel/sandbox/project/
+├── app/                    # Next.js app directory
+│   ├── layout.tsx         # Root layout with metadata
+│   ├── page.tsx           # Main page with product catalog
+│   └── globals.css        # Global styles
+├── api/                   # Backend API
+│   └── products.py        # Products API Lambda function
+├── package.json           # Node.js dependencies
+├── tsconfig.json          # TypeScript configuration
+├── tailwind.config.ts     # Tailwind CSS configuration
+└── next.config.js         # Next.js configuration
 ```
 
-The Python modules will be installed inside a local `site-packages` directory maintained by the virtual environment. This will help to keep the project isolated from other Python projects on your machine.
+## Getting Started
 
-## Develop
+### Prerequisites
+- Node.js 18+ and npm
+- Python 3.8+
 
-Keep the existing scripts, update them or add additional scripts – it's up to you.
+### Installation
 
-## Run the tests
-
-This project uses `pytest` to run a suite of integration tests which are designed to run as much application code as possible while mocking the external HTTP and AWS calls. The tests use [aioresponses](https://github.com/pnuckowski/aioresponses) to mock async HTTP requests and [unittest.mock](https://docs.python.org/3/library/unittest.mock.html) to patch the aiobotocore module. Run the tests:
-
-```
-pytest
-```
-
-You can run the debugger in VS Code by setting a breakpoint and running the `Python: Module` launch configuration.
-
-## Infrastructure
-
-To provision the lambda and S3 infrastructure on AWS you'll need to visit the CloudFormation service in the AWS console and upload the stack template declared in [template.json](template.json). This will create a lambda component and S3 bucket with appropriate IAM policies.
-
-> The lambda will be configured to run Python 3.7 since it's not yet possible to deploy Python 3.8+ via CloudFormation using the ZipFile property. If you need Python 3.8+ you can update your lambda through the AWS console after it's been created or reconfigure the lambda's Runtime and Code properties in the CloudFormation template. 
-
-## Build and deploy
-
-To deploy the source code to the lambda component you'll need to zip the contents of the `src/` directory and include any 3rd party Python modules required in production. Run:
-
-```
-make package
+1. Install Node.js dependencies:
+```bash
+npm install
 ```
 
-This will make a fresh install of the production requirements into a `dist/` directory and will copy in the contents of the `src/` directory. The `dist/` directory is zipped to produce `dist.zip` which can be deployed to the lambda component via upload in the AWS console.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-> For a smaller deployment package you could configure a [lambda layer with aiobotocore installed](https://github.com/keithrozario/Klayers/blob/master/deployments/python3.8/arns/eu-west-1.csv). The aiobotocore and aiohttp dependencies can then be removed from `requirements-prod.txt`.
+3. Open your browser and navigate to:
+```
+http://localhost:3000
+```
 
-## Error handling 
+## Available Scripts
 
-The main lambda handler in [src/index.py](src/index.py) demonstrates how to run any number of scripts concurrently while handling exceptions. If an exception occurs within an individual script then a global exception will be raised only after all other scripts have completed and a detailed traceback is logged for debugging purposes.
+- `npm run dev` - Start development server
+- `npm run build` - Build production application
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Invoke the lambda
+## Features Overview
 
-The simplest way to invoke a lambda function is by creating and [firing a test event using the AWS console](https://docs.aws.amazon.com/lambda/latest/dg/getting-started-create-function.html#get-started-invoke-manually). You can also, for example, configure [CloudWatch Events](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/RunLambdaSchedule.html) to trigger your lambda on a schedule (e.g. every 5 mins) or configure [API Gateway](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html) to trigger it by HTTP request. 
+### Product Catalog
+- 6 premium jewelry products with detailed information
+- High-quality product images
+- Category filtering (Rings, Necklaces, Earrings, Bracelets)
+- Responsive grid layout
 
-## Q&A
+### Shopping Cart
+- Add/remove items from cart
+- Real-time price calculation
+- Cart item count badge
+- Smooth scroll to cart section
 
-#### Why use Asyncio? 
+### Product Details
+Each product includes:
+- Product name and description
+- Category classification
+- Price in USD
+- Metal type (18k Gold, Platinum, etc.)
+- Gemstone information
+- Carat weight
+- Stock availability
 
-Asyncio can speed up the execution time of a script by performing I/O concurrently. While a synchronous Python script will perform I/O tasks (e.g. network requests) one by one, a Python script written with asyncio can handle multiple I/O tasks at a time which can have a significant benefit when many I/O tasks are performed. We could use multithreading to achieve a similar effect. Instead, this template uses asyncio with explicit async/await syntax. 
+## Backend API
 
-If your service doesn't perform many I/O tasks then there likely won't be any benefit from using asyncio. 
+The Python backend provides a RESTful API for product management:
 
-#### Why use AWS lambda?
+### Endpoints
 
-AWS lambda is a software environment that lets you run code without having to provision or manage your own server. To develop a lambda you only need to implement a function (the handler) to be called when the lambda is invoked. Lambdas are connected to the AWS ecosystem and can be configured to run on a schedule or be triggered by HTTP request or by another AWS event such as SNS message or S3 upload. Lambda comes with an interface for monitoring performance and editing the function code on the fly. With AWS lambda you only pay for the execution time you consume so if your code is fast and efficient then it can be cheaper to run than a traditional server instance. 
+**GET /products**
+- Returns all products
+- Supports category filtering: `/products?category=Rings`
 
-AWS lambda components can suffer from cold start times (~300ms with Python) so if your service needs very fast response times then you may require a dedicated server instance instead.
+**GET /products/{id}**
+- Returns specific product by ID
 
-## Credit
+### Example Response
+```json
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Diamond Solitaire Ring",
+      "category": "Rings",
+      "price": 2499,
+      "metal": "18k White Gold",
+      "gemstone": "Diamond",
+      "carat": 1.5,
+      "inStock": true
+    }
+  ],
+  "count": 1
+}
+```
 
-This template is based on production services built for [covidlive.co.uk](https://www.covidlive.co.uk) by [@lfalcomerdawson](https://twitter.com/lfalcomerdawson) and [@geeogi](https://twitter.com/geeogi).
+## Deployment
 
-## Questions / Contributing / Bugs
+### Deploy to Vercel
 
-Issues welcome. Thanks. 
+The easiest way to deploy this application is with Vercel:
+
+```bash
+npm install -g vercel
+vercel
+```
+
+### Deploy Backend to AWS Lambda
+
+1. Package the Python function:
+```bash
+cd api
+zip -r products.zip products.py
+```
+
+2. Upload to AWS Lambda through the AWS Console or AWS CLI
+
+3. Configure API Gateway to expose the Lambda function
+
+## Design Features
+
+- **Elegant Color Scheme**: Gold accent color (#d4af37) for luxury feel
+- **Smooth Animations**: Hover effects and transitions
+- **Responsive Layout**: Works on mobile, tablet, and desktop
+- **Professional Typography**: Inter font family
+- **Intuitive UX**: Easy navigation and clear call-to-actions
+
+## Future Enhancements
+
+- User authentication and accounts
+- Order management system
+- Payment integration (Stripe/PayPal)
+- Product reviews and ratings
+- Wishlist functionality
+- Advanced filtering (price range, metal type, gemstone)
+- Product search
+- Admin dashboard for inventory management
 
 ## License
 
 MIT
+
+## Support
+
+For questions or issues, please open an issue on the repository.
